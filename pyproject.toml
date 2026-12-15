@@ -1,0 +1,31 @@
+[project]
+name = "ax-mcp-server"
+version = "0.1.0"
+description = "개인 AX MCP 서버: 규정 RAG·업무 요청(Notion)·사용 로그를 MCP 서버 하나로 통합해 Claude Code·Slack에서 사용"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp>=2.3",  # 2.x부터 FastMCP → MCPServer (mcp.server.mcpserver)
+    "anthropic[mcp]",
+    "slack-bolt",
+    "notion-client",
+    "pydantic-settings>=2.16",
+    "fastapi",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

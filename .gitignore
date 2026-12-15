@@ -1,0 +1,29 @@
+# 비밀값: 절대 커밋하지 않는다
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node (web/)
+node_modules/
+web/dist/
+
+# 로그 DB, 평가 결과
+*.db
+*.sqlite3
+evaluation/**/results/
+
+# 원본 데이터는 README만 올린다
+data/raw/*
+!data/raw/README.md
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.idea/

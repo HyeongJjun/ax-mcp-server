@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  # 백엔드: 의존성 설치 → 린트 → 테스트
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest
+
+  # 프론트: 설치 → 린트 → 테스트 → 빌드(타입 검사 포함) → API 타입이 최신인지 확인
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: API 타입이 FastAPI 형식과 같은지 확인
+        run: |
+          npm run gen:api
+          git diff --exit-code -- openapi.json src/api/schema.d.ts
