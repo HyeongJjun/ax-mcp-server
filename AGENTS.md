@@ -45,3 +45,9 @@ npm run lint ; npm test ; npm run build
 - `web/src/api/schema.d.ts`와 `web/openapi.json`은 직접 고치지 않는다. API 형식을 바꾸면 `npm run gen:api` 결과를 같이 커밋한다 (CI가 비교한다)
 - 웹과 조회 API는 읽기만 한다. 쓰기는 Slack 버튼 → MCP `create_request`로만
 - 브랜치: `feat/…` → PR → `dev` → PR → `main`. `dev`와 `main`에 직접 push하지 않는다. `main` 병합이 배포다
+  - 작업 브랜치: `dev`에서 `feat/…`, `fix/…`, `docs/…`, `chore/…`로 만든다. PR 제목은 `feat: 요약`처럼 같은 접두어
+  - `작업 브랜치 → dev`: 셀프 리뷰 후 **Squash and merge** (dev에는 PR 하나가 커밋 하나)
+  - `dev → main`: 제목 `release: 요약`, **Create a merge commit**. main에는 dev와 `hotfix/…`만 들어간다 (CI `branch-flow`가 막는다)
+  - `hotfix/…`: `main`에서 만들어 `main`에 병합한 뒤, `main → dev` PR로 되돌려 맞춘다
+  - 혼자 하는 저장소라 승인 수는 0. 대신 PR 템플릿의 셀프 리뷰 체크와 CI 통과가 병합 조건이다
+  - 커밋·PR에 AI 공동작업자(`Co-Authored-By`) 줄을 넣지 않는다
