@@ -1,6 +1,6 @@
 # ax-mcp-server · 개인 AX MCP 서버 통합 프로젝트
 
-> 규정 검색(RAG), 업무 요청 접수(Notion), 사용 로그를 **MCP 서버 하나**로 통합해서 Claude Code와 Slack이 같이 씁니다. 업무 요청은 **사람이 확인한 뒤에만** 접수합니다.
+> **일반 회사 사내 도우미.** 규정 검색(RAG), 업무 요청 접수(Notion), 사용 로그를 **MCP 서버 하나**로 통합해서 Claude Code와 Slack이 같이 씁니다. 업무 요청은 **사람이 확인한 뒤에만** 접수합니다.
 
 ## 문제 → 해결 → 결과
 
@@ -64,4 +64,8 @@ cd web ; npm install ; npm run dev   # 대시보드 :5173
 
 ## 출처
 
-`app/knowledge/`는 SK네트웍스 Family AI 캠프 34기 최종 프로젝트(SKN34-FINAL-1TEAM)에서 제가 작성한 knowledge 모듈을 줄여서 옮긴 것입니다.
+`data/rules/`의 회사 규정 4개는 가상 회사 문서이고, 근로기준법은 국가법령정보센터의 원문입니다.
+
+`app/knowledge/`의 검색 방식(한글 두 글자 조각 + BM25)은 SK네트웍스 Family AI 캠프 34기 최종 프로젝트(SKN34-FINAL-1TEAM)의 knowledge 모듈을 참고해 새로 작성했습니다.
+
+회사 규정의 조항별 근거는 [docs/rule-sources.md](docs/rule-sources.md)에 있습니다.
