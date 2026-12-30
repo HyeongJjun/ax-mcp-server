@@ -8,6 +8,7 @@
 | --- | --- |
 | `app/config.py` | 환경변수 (pydantic-settings) |
 | `app/knowledge/` | 규정 검색 (BM25). 기존 RAG와 만나는 유일한 지점 |
+| `data/rules/` | 검색 대상 규정 문서. `## 제N조(제목)` 하나가 검색 조각 하나 |
 | `app/mcp_server.py` | MCP 툴 정의. 클라이언트(Claude Code, Slack)는 여기만 부른다 |
 | `app/intake/` | 요청 접수 (Notion) |
 | `app/slack/` | Slack 봇 |
